@@ -100,6 +100,7 @@ int main(int argc, char** argv) {
     std::string last_stream_info;
     while (g_running.load()) {
         client.loop();
+        mdns.process();  // keep the advert's D-Bus connection drained
 
         // dispatch queued transport commands on the main loop thread
         SendspinControllerCommand c;
