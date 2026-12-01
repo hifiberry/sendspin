@@ -1,3 +1,17 @@
+hifiberry-sendspin (0.1.10) trixie; urgency=medium
+
+  * Process the mDNS advert's replies. The advert goes through Avahi's
+    dns_sd compatibility layer, whose D-Bus connection is only read when
+    the program asks for results; sendspind never did, so every
+    NameOwnerChanged signal on the system bus queued up for it. After about
+    eleven days the queue reached the bus's limit and dbus-daemon logged
+    "destination has a full message queue" several times a second. The
+    main loop now dispatches the replies.
+  * Register the advert again a few seconds after it fails, so sendspin
+    stays discoverable when avahi-daemon or the system bus restarts.
+
+ -- HiFiBerry <support@hifiberry.com>  Tue, 01 Dec 2026 21:17:25 +0000
+
 hifiberry-sendspin (0.1.9) trixie; urgency=medium
 
   * Restart the player on upgrade, and stop it on removal. It runs as a
